@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Schoolyard Secrets</title>
+<style>
+  html, body {
+    margin: 0;
+    background: #1a1a1a;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none;
+  }
+  canvas { background: #cfd8dc; image-rendering: pixelated; display: block; margin: 0 auto; }
+  #hud {
+    position: fixed; top: 10px; left: 10px;
+    color: #fff; font-family: sans-serif; font-size: 14px;
+    z-index: 10;
+  }
+  #touch-ui {
+    position: fixed; inset: 0;
+    z-index: 5;
+  }
+  #joystick-base {
+    position: fixed;
+    width: 100px; height: 100px;
+    margin-left: -50px; margin-top: -50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: none;
+  }
+  #joystick-stick {
+    position: fixed;
+    width: 50px; height: 50px;
+    margin-left: -25px; margin-top: -25px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    display: none;
+  }
+  #eliminate-btn {
+    position: fixed;
+    right: 24px; bottom: 40px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(233, 30, 99, 0.6);
+    color: #fff;
+    font-family: sans-serif;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 6;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div>Suspicion: <span id="suspicion">0</span>%</div>
+  <div>Targets eliminated: <span id="targets">0</span>/3</div>
+</div>
+<canvas id="canvas" width="800" height="600"></canvas>
+<div id="touch-ui">
+  <div id="joystick-base"></div>
+  <div id="joystick-stick"></div>
+  <div id="eliminate-btn">ELIMINATE</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
